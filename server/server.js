@@ -12,31 +12,63 @@ connectDB();
 // Create Express application
 const app = express();
 
-/* =========================================================
-   MIDDLEWARE
-========================================================= */
+/*
+=========================================================
+CORS
+=========================================================
+*/
 
-// CORSapp.use(
-cors({
-  origin: [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "https://focus-flow-two-mu.vercel.app",
-  ],
-  credentials: true,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-});
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "https://focus-flow-two-mu.vercel.app",
+];
 
-// Parse JSON request bodies
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      // Allow requests without an origin
+      // such as Postman/server-to-server requests.
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      console.warn(`[CORS] Blocked origin: ${origin}`);
+
+      return callback(new Error("Not allowed by CORS"));
+    },
+
+    credentials: true,
+
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
+
+/*
+=========================================================
+BODY PARSING
+=========================================================
+*/
+
 app.use(express.json());
 
-// Parse URL-encoded request bodies
-app.use(express.urlencoded({ extended: true }));
+app.use(
+  express.urlencoded({
+    extended: true,
+  }),
+);
 
-/* =========================================================
-   ROOT ROUTE
-========================================================= */
+/*
+=========================================================
+ROOT ROUTE
+=========================================================
+*/
 
 app.get("/", (req, res) => {
   res.json({
@@ -45,9 +77,11 @@ app.get("/", (req, res) => {
   });
 });
 
-/* =========================================================
-   HEALTH CHECK
-========================================================= */
+/*
+=========================================================
+HEALTH CHECK
+=========================================================
+*/
 
 app.get("/api/health", (req, res) => {
   res.json({
@@ -57,9 +91,11 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-/* =========================================================
-   API ROUTES
-========================================================= */
+/*
+=========================================================
+API ROUTES
+=========================================================
+*/
 
 // Authentication
 app.use("/api/auth", require("./routes/authRoutes"));
@@ -73,9 +109,11 @@ app.use("/api/analytics", require("./routes/analyticsRoutes"));
 // Admin
 app.use("/api/admin", require("./routes/adminRoutes"));
 
-/* =========================================================
-   404 ROUTE HANDLER
-========================================================= */
+/*
+=========================================================
+404 ROUTE HANDLER
+=========================================================
+*/
 
 app.use((req, res) => {
   res.status(404).json({
@@ -84,9 +122,11 @@ app.use((req, res) => {
   });
 });
 
-/* =========================================================
-   GLOBAL ERROR HANDLER
-========================================================= */
+/*
+=========================================================
+GLOBAL ERROR HANDLER
+=========================================================
+*/
 
 app.use((err, req, res, next) => {
   console.error("[Global Server Error]", err);
@@ -97,14 +137,15 @@ app.use((err, req, res, next) => {
     success: false,
     message: err.message || "Internal Server Error",
 
-    // Hide stack trace in production
     stack: process.env.NODE_ENV === "production" ? null : err.stack,
   });
 });
 
-/* =========================================================
-   SERVER
-========================================================= */
+/*
+=========================================================
+SERVER
+=========================================================
+*/
 
 const PORT = process.env.PORT || 5000;
 
