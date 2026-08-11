@@ -20,16 +20,34 @@ import AdminAnalytics from "./pages/admin/AdminAnalytics";
 import AdminSettings from "./pages/admin/AdminSettings";
 import AdminUsers from "./pages/admin/AdminUsers";
 import AdminActivity from "./pages/admin/AdminActivity";
+
 import PageTransition from "./components/PageTransition";
+
+/*
+=========================================================
+PUBLIC ONLY ROUTE
+=========================================================
+*/
 
 const PublicOnlyRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
-  if (loading) return null;
+
+  if (loading) {
+    return null;
+  }
+
   if (isAuthenticated) {
     return <Navigate to="/dashboard" replace />;
   }
+
   return children;
 };
+
+/*
+=========================================================
+ADMIN PROTECTED ROUTE
+=========================================================
+*/
 
 const AdminProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading, user } = useAuth();
@@ -49,12 +67,22 @@ const AdminProtectedRoute = ({ children }) => {
   return children;
 };
 
+/*
+=========================================================
+APP
+=========================================================
+*/
+
 export function App() {
   return (
     <AuthProvider>
       <ToastProvider>
         <BrowserRouter>
           <Routes>
+            {/* =================================================
+                            LOGIN SELECTION
+                        ================================================= */}
+
             <Route
               path="/login"
               element={
@@ -65,6 +93,11 @@ export function App() {
                 </PublicOnlyRoute>
               }
             />
+
+            {/* =================================================
+                            USER LOGIN
+                        ================================================= */}
+
             <Route
               path="/login/user"
               element={
@@ -75,14 +108,25 @@ export function App() {
                 </PublicOnlyRoute>
               }
             />
+
+            {/* =================================================
+                            USER REGISTER
+                        ================================================= */}
+
             <Route
               path="/register"
               element={
                 <PublicOnlyRoute>
-                  <Register />
+                  <PageTransition>
+                    <Register />
+                  </PageTransition>
                 </PublicOnlyRoute>
               }
             />
+
+            {/* =================================================
+                            USER PROTECTED ROUTES
+                        ================================================= */}
 
             <Route
               element={
@@ -99,6 +143,7 @@ export function App() {
                   </PageTransition>
                 }
               />
+
               <Route
                 path="/analytics"
                 element={
@@ -107,6 +152,7 @@ export function App() {
                   </PageTransition>
                 }
               />
+
               <Route
                 path="/settings"
                 element={
@@ -117,14 +163,24 @@ export function App() {
               />
             </Route>
 
+            {/* =================================================
+                            ADMIN LOGIN
+                        ================================================= */}
+
             <Route
               path="/admin/login"
               element={
                 <PublicOnlyRoute>
-                  <AdminLogin />
+                  <PageTransition>
+                    <AdminLogin />
+                  </PageTransition>
                 </PublicOnlyRoute>
               }
             />
+
+            {/* =================================================
+                            ADMIN PROTECTED ROUTES
+                        ================================================= */}
 
             <Route
               element={
@@ -141,6 +197,7 @@ export function App() {
                   </PageTransition>
                 }
               />
+
               <Route
                 path="/admin/users"
                 element={
@@ -149,6 +206,7 @@ export function App() {
                   </PageTransition>
                 }
               />
+
               <Route
                 path="/admin/analytics"
                 element={
@@ -157,6 +215,7 @@ export function App() {
                   </PageTransition>
                 }
               />
+
               <Route
                 path="/admin/activity"
                 element={
@@ -165,6 +224,7 @@ export function App() {
                   </PageTransition>
                 }
               />
+
               <Route
                 path="/admin/settings"
                 element={
@@ -175,8 +235,13 @@ export function App() {
               />
             </Route>
 
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            {/* =================================================
+                            DEFAULT ROUTES
+                        ================================================= */}
+
+            <Route path="/" element={<Navigate to="/login" replace />} />
+
+            <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>
         </BrowserRouter>
       </ToastProvider>
