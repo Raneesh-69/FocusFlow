@@ -6,7 +6,7 @@ FocusFlow provides a centralized workspace where users can create and manage tas
 
 🚀 Live Demo
 
-FocusFlow: [Add your deployed FocusFlow URL here](https://your-focusflow-url.com/)
+FocusFlow: https://focus-flow-two-mu.vercel.app/login
 
 ---
 
@@ -222,32 +222,18 @@ The analytics section provides insights into:
 
 ---
 
-## Project Architecture
+## 🤝 Connect With Me
 
-```text
-FocusFlow
-│
-├── client/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── layouts/
-│   │   ├── services/
-│   │   ├── hooks/
-│   │   ├── context/
-│   │   ├── utils/
-│   │   └── assets/
-│   │
-│   └── package.json
-│
-├── server/
-│   ├── controllers/
-│   ├── routes/
-│   ├── models/
-│   ├── middleware/
-│   ├── services/
-│   ├── config/
-│   └── package.json
-│
-└── README.md
-```
+I’m always open to collaborations, internships, hackathons, and project opportunities.
+
+📌 GitHub: https://github.com/Raneesh-69
+
+📌 LinkedIn: https://www.linkedin.com/in/pitamber-raneesh-joga-79656a351
+
+📌 Email: prjoga9@gmail.com
+
+## Author
+
+Raneesh Joga
+
+Built as an AI-powered civic management platform to improve communication between citizens and government departments and make urban problem resolution more efficient.
