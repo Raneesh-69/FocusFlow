@@ -16,13 +16,17 @@ const app = express();
    MIDDLEWARE
 ========================================================= */
 
-// CORS
-app.use(
-  cors({
-    origin: ["http://localhost:5173", "http://127.0.0.1:5173"],
-    credentials: true,
-  }),
-);
+// CORSapp.use(
+cors({
+  origin: [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://focus-flow-two-mu.vercel.app",
+  ],
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+});
 
 // Parse JSON request bodies
 app.use(express.json());
